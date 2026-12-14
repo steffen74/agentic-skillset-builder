@@ -2,6 +2,13 @@
 
 Everything that shows how the work is going: dry runs and checks before something counts, and what happened after. Newest first. The retro skill turns signals into fixes, checks and rules.
 
+## 2026-12-14 · builder and core · dry run (Agentic Funding Proposals)
+
+- **What happened:** the first dry run of the third skillset built with the builder (79 findings, 6 blockers) traced nine causes to the builder: (1) the canvas grammar knows person vs. agent but not *which* person, so a partner or contractor was asked the lead's decisions; (2) the setup skeleton assumes project root = session root, so files in a subfolder were not found; (3) no pattern for an artefact that is finished or submitted outside the project, so the check report judged a version nobody submitted; (4) a shipped check script was tested on hand-written files, not on the shipped templates, and passed silently; (5) the language rule knows one language per skillset, not projects in another language; (6) the grill skeleton demands a ➡️ line under every question and own words first at once; (7) the plan skeleton stops only on empty blocks, so blocks full of open questions passed; (8) `/map-sources` tested that a database's page loads, not that its search works by tool; (9) `/dry-run` did not count questions per skill against the persona's time, and a runner that could not write files dropped evidence and fixes. Core: no skill in any skillset bumps the canvas `Version`, so the renderer flagged every decision as newer.
+- **Who:** maintainer's retro of Agentic Funding Proposals (`design/retro-2026-12-14.md` there)
+- **Severity:** blocker (1, 3, 4) · friction (the rest)
+- **Status:** fixed in branch `retro-funding-proposals-2026-12-14` (role catalogue, skeletons, `/grill-practice`, `/to-skill-map`, `/draft-skill`, `/map-sources`, `/dry-run`, `LANGUAGE.md`, `CHECKS.md`; core 0.2.4)
+
 ## 2026-11-22 · core · design-canvas (Agentic Business Model Canvas)
 
 - **What happened:** The printed canvas of the first skillset built with the builder had a subtitle running into the header field lines, and a long block title shrunk to 11 px.

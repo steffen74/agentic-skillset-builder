@@ -12,6 +12,8 @@ A skillset has one **language**, recorded as `- Language: <code>` in the `## Age
 
 English identifiers keep the skills tool-friendly and comparable across skillsets; the people using the skillset read and answer in their own language.
 
+A skillset in one language whose projects may use another (an English skillset whose users keep their planning files in German): the setup skill lists the keys and values that stay verbatim when it translates the templates (grammar keywords, table headers, status and type values, ID forms), the project checks accept only those, and the translated template glosses each value in one line (*supported = belegt*). The skillset's section in the project's `AGENTS.md` is translated like the templates, its keys excepted.
+
 Writing rules for German skillsets:
 
 - Address the user consistently, with *du* unless the skillset's users block says otherwise.

@@ -46,12 +46,12 @@ LABELS = {
            "role": "human", "not_decided": "Not decided yet", "not_drafted": "Not drafted yet",
            "filled": "{n} of {total} blocks filled", "version": "version", "decision": "decision",
            "decisions": "decisions", "newer": "newer than the canvas", "new": "new", "nothing": "Nothing yet.",
-           "older": "{n} older decisions in the log.", "rendered": "Rendered from"},
+           "older": "{n} older decisions in the log.", "rendered": "Rendered from", "changed": "last change"},
     "de": {"decides": "{role} entscheidet", "drafts": "Agent entwirft", "approves": "Agent entwirft, {role} bestätigt",
            "role": "Mensch", "not_decided": "Noch nicht entschieden", "not_drafted": "Noch nicht entworfen",
            "filled": "{n} von {total} Blöcken ausgefüllt", "version": "Version", "decision": "Entscheidung",
            "decisions": "Entscheidungen", "newer": "neuer als das Canvas", "new": "neu", "nothing": "Noch nichts.",
-           "older": "{n} ältere Entscheidungen im Log.", "rendered": "Erzeugt aus"},
+           "older": "{n} ältere Entscheidungen im Log.", "rendered": "Erzeugt aus", "changed": "letzte Änderung"},
 }
 
 
@@ -183,6 +183,26 @@ def version_date(fields):
     return ""
 
 
+def last_commit_date(path):
+    """Date of the last git commit that touched the canvas, or "" outside a repository."""
+    try:
+        run = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path.name], cwd=path.resolve().parent,
+                             capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    m = DATE.search(run.stdout) if run.returncode == 0 else None
+    return m.group(0) if m else ""
+
+
+def canvas_since(canvas, source):
+    """The date decisions are compared with: the later of the Version field and the last commit.
+
+    Skills forget to bump Version; a committed canvas is at least as new as its last commit."""
+    version = version_date(canvas["fields"])
+    commit = last_commit_date(source)
+    return max(version, commit), version, commit
+
+
 def labels_for(canvas, lang):
     """Badge and legend texts: from the canvas's own owner legend where it has one."""
     L = dict(LABELS.get(lang, LABELS["en"]))
@@ -223,7 +243,7 @@ def is_log(section):
 
 
 def render(canvas, decisions, source, watch, lang):
-    since = version_date(canvas["fields"])
+    since, version, commit = canvas_since(canvas, source)
     L, human, agent = labels_for(canvas, lang)
     rows = max((len(c["blocks"]) for c in canvas["columns"]), default=1)
     columns = []
@@ -263,7 +283,7 @@ def render(canvas, decisions, source, watch, lang):
 <body>
 <header class="top">
   <div><h1>{inline(canvas['title'])}</h1>
-  <p class="sub">{L['filled'].format(n=filled, total=total)}{' · ' + L['version'] + ' ' + since if since else ''}</p></div>
+  <p class="sub">{L['filled'].format(n=filled, total=total)}{' · ' + L['version'] + ' ' + version if version else ''}{' · ' + L['changed'] + ' ' + commit if commit and commit > version else ''}</p></div>
   <dl>{fields}</dl>
 </header>
 <main class="grid" style="grid-template-columns: repeat({len(columns)}, minmax(0, 1fr))">{''.join(columns)}</main>

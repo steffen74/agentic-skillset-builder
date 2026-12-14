@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+From the first dry run of Agentic Funding Proposals (2026-12-14), where the user who runs the skills is not the one who decides:
+
+- Role catalogue: two new common patterns, *Forward, don't ask* (decisions owned by someone else are drafted, logged as waiting and forwarded) and *Output edited elsewhere* (handover recorded, submitted version captured, changes imported back); every user-invoked skill starts by locating the project folder (current folder or a direct subfolder).
+- `/grill-practice` asks per 👤 block whether the user owns the decision; `PERSONAS.md` gains a *Decides* field; `/to-skill-map` checks for the forwarding path and for outcomes whose evidence judges an unseen version.
+- Router skeleton: an open question owned by someone else is not a gap. Plan skeleton: stop also when a purpose block holds only open questions.
+- Setup skeleton: a pointer section where sessions start when the project files go into a subfolder.
+- Grill skeleton: own-words points are asked without a ➡️ line; five questions per round; domain terms glossed.
+- `/draft-skill`: shipped scripts get a `--selftest` against the shipped templates; new check `selftest` in `check_skillset.py` (core 0.2.4).
+- `LANGUAGE.md`: the case of a skillset in one language whose projects use another (verbatim keys, glossed values).
+- `/map-sources` tests the query a skill will run, not the landing page.
+- `/dry-run` reports evidence and fix for every finding, modes not run, and questions per skill against the persona's time.
+- Core 0.2.4: `render_canvas.py` compares decisions with the later of the canvas `Version` and the file's last git commit, so the "newer than the canvas" badge stays honest when a skill forgets to bump `Version`; `check_skillset.py` gains the `selftest` check.
+
 ## 0.1.0 (2026-11-23)
 
 First release, after building the Agentic Business Model Canvas with the builder and a recap of Agentic Course Creation. Core 0.2.3.

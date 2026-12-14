@@ -25,7 +25,9 @@ Write `skills/<name>/SKILL.md` (and templates, scripts or disclosed reference fi
 - **Body**: the skeleton's steps in the domain's words, each ending on a completion criterion; stop points as multiple-choice questions with their own context; files exactly as named in the skill map; leading words instead of restated triads; positive instructions; reference that only some runs need goes into a sibling file behind a pointer.
 - Add the skill to `skills` in `.claude-plugin/plugin.json` and set its status in the skill map to *drafted*. Add its row to `NOTICE.md` when it is adapted from Matt Pocock's skills.
 
-Before presenting, check the draft against the skeleton and `skillset-conventions/CHECKS.md`, and run `python3 scripts/check_skillset.py`.
+A script the skill ships gets a `--selftest` that builds fixtures from the shipped templates (one good and one bad row per file) in a temporary folder and expects OK and ERROR; the templates users get are the test input, not hand-written files.
+
+Before presenting, check the draft against the skeleton and `skillset-conventions/CHECKS.md`, run every `--selftest`, and run `python3 scripts/check_skillset.py`.
 
 ## 3. Stop point
 

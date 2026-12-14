@@ -11,6 +11,7 @@ Checks:
   agents         AGENTS.md has a `## Agentic skillset builder` section with Language, Canvas template, Printed canvas
   printed-canvas the printed canvas SVG was made from the current canvas template
   core           verbatim core files listed in .skillset-core.json are unchanged since the last sync
+  selftest       every skills/*/scripts/*.py that offers --selftest passes it (fixtures built from the shipped templates)
 
 Standard library only.
 """
@@ -18,6 +19,7 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path.cwd()
@@ -159,6 +161,18 @@ def main():
                "(move the change into the builder's core, or record a decision)" if changed else "core files unchanged")
     else:
         report("core", False, ".skillset-core.json not found: run /sync-core from the agentic skillset builder")
+
+    # selftest
+    scripts = [s for s in sorted((ROOT / "skills").glob("*/scripts/*.py")) if "--selftest" in s.read_text(encoding="utf-8")] \
+        if (ROOT / "skills").exists() else []
+    failed = []
+    for s in scripts:
+        run = subprocess.run([sys.executable, str(s), "--selftest"], capture_output=True, text=True)
+        if run.returncode != 0:
+            tail = (run.stdout + run.stderr).strip().splitlines()[-1:] or ["no output"]
+            failed.append(f"{s.relative_to(ROOT)}: {tail[0]}")
+    report("selftest", not failed, "; ".join(failed) if failed else
+           (f"{len(scripts)} script{'s' if len(scripts) != 1 else ''} pass" if scripts else "no scripts with --selftest"))
 
     width = max(len(c) for c, _, _ in results)
     for check, ok, message in results:

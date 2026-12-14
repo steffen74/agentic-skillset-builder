@@ -12,7 +12,7 @@ Make every rule the skillset will contain traceable to a source or a decision. R
 
 For every source in block 5 and every source those sources point to (a handbook chapter that names three canvases names three more sources):
 
-- **Read it**, in full, from the original location. For a long handbook, dispatch one sub-agent per chapter with the question "which steps, canvases, fields, criteria, examples and warnings does this chapter contain?". A source you cannot reach (network, login) is listed with status *not reached*, and you ask the maintainer for access or a copy; never reconstruct it from memory.
+- **Read it**, in full, from the original location. For a long handbook, dispatch one sub-agent per chapter with the question "which steps, canvases, fields, criteria, examples and warnings does this chapter contain?". A source you cannot reach (network, login) is listed with status *not reached*, and you ask the maintainer for access or a copy; never reconstruct it from memory. For a source the skills must query (a database, an API, a forms library), run the query a skill will run, from this environment, and record whether it works by tool; a landing page that loads is not reachability.
 - **License**: find it on the source itself (footer, license page, repository `LICENSE`). Unknown means *unknown*, not "probably free". Note what the license requires: attribution text, share-alike, no derivatives, non-commercial.
 - **Contribution**: which canvas blocks, process steps, checks and terms the source can supply.
 

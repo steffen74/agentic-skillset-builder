@@ -1,5 +1,5 @@
 {
-  "core_version": "0.2.3",
+  "core_version": "0.2.4",
   "source": "https://github.com/steffen74/agentic-skillset-builder",
   "setup": "setup-skillset",
   "files": [
@@ -28,8 +28,8 @@
       "core": "files/check_skillset.py",
       "path": "scripts/check_skillset.py",
       "mode": "verbatim",
-      "core_sha": "2f791f6862d7",
-      "sha": "2f791f6862d7"
+      "core_sha": "3465ee326c8c",
+      "sha": "3465ee326c8c"
     },
     {
       "core": "files/DECISIONS.md",
@@ -56,8 +56,8 @@
       "core": "files/render_canvas.py",
       "path": "skills/show-canvas/scripts/render_canvas.py",
       "mode": "verbatim",
-      "core_sha": "e3b4b3e2fd8a",
-      "sha": "e3b4b3e2fd8a"
+      "core_sha": "6c05196a65f6",
+      "sha": "6c05196a65f6"
     }
   ]
 }
