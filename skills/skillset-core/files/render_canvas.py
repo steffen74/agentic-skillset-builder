@@ -46,12 +46,14 @@ LABELS = {
            "role": "human", "not_decided": "Not decided yet", "not_drafted": "Not drafted yet",
            "filled": "{n} of {total} blocks filled", "version": "version", "decision": "decision",
            "decisions": "decisions", "newer": "newer than the canvas", "new": "new", "nothing": "Nothing yet.",
-           "older": "{n} older decisions in the log.", "rendered": "Rendered from", "changed": "last change"},
+           "older": "{n} older decisions in the log.", "rendered": "Rendered from", "changed": "last change",
+           "waiting": "{n} waiting", "waiting_state": "Waiting on someone else"},
     "de": {"decides": "{role} entscheidet", "drafts": "Agent entwirft", "approves": "Agent entwirft, {role} bestätigt",
            "role": "Mensch", "not_decided": "Noch nicht entschieden", "not_drafted": "Noch nicht entworfen",
            "filled": "{n} von {total} Blöcken ausgefüllt", "version": "Version", "decision": "Entscheidung",
            "decisions": "Entscheidungen", "newer": "neuer als das Canvas", "new": "neu", "nothing": "Noch nichts.",
-           "older": "{n} ältere Entscheidungen im Log.", "rendered": "Erzeugt aus", "changed": "letzte Änderung"},
+           "older": "{n} ältere Entscheidungen im Log.", "rendered": "Erzeugt aus", "changed": "letzte Änderung",
+           "waiting": "{n} wartend", "waiting_state": "Wartet auf jemand anderen"},
 }
 
 
@@ -155,6 +157,7 @@ def parse_canvas(text):
         for b in g["blocks"]:
             body, b["hint"], b["print"] = strip_comments("\n".join(b["lines"]))
             b["html"], b["empty"] = markdown(body.splitlines()), not body.strip()
+            b["waiting"] = is_waiting(body)
         body, g["hint"], g["print"] = strip_comments("\n".join(g["lines"]))
         g["html"], g["empty"] = markdown(body.splitlines()), not body.strip()
     return {"title": title, "fields": fields, "legend": legend, "owners": parse_legend(legend),
@@ -214,6 +217,14 @@ def labels_for(canvas, lang):
     return L, human[:1].upper() + human[1:], agent[:1].upper() + agent[1:]
 
 
+WAITING_RE = re.compile(r"waiting on|wartet auf", re.I)
+
+
+def is_waiting(body):
+    """A block whose body says it waits on someone else (the forward pattern)."""
+    return bool(WAITING_RE.search(body))
+
+
 def card(b, decisions, since, L, human):
     touching = [d for d in decisions if b["number"] in d["blocks"]]
     newer = [d for d in touching if since and d["date"] > since]
@@ -222,6 +233,8 @@ def card(b, decisions, since, L, human):
     state = ""
     if b["empty"]:
         state = '<p class="state">' + (L["not_decided"] if owner == "human" else L["not_drafted"]) + "</p>"
+    elif b.get("waiting"):
+        state = '<p class="state">' + L["waiting_state"] + "</p>"
     meta = []
     if touching:
         meta.append(f'{len(touching)} {L["decision"] if len(touching) == 1 else L["decisions"]}')
@@ -230,7 +243,7 @@ def card(b, decisions, since, L, human):
         meta.append(f'<span class="newer" title="{titles}">{len(newer)} {L["newer"]}</span>')
     hint = f' title="{html.escape(b["hint"])}"' if b["hint"] else ""
     body = b["html"] if not b["empty"] else f'<p class="hint">{html.escape(b["hint"])}</p>'
-    return f"""<section class="block {owner}{' empty' if b['empty'] else ''}"{hint}>
+    return f"""<section class="block {owner}{' empty' if b['empty'] else ''}{' waiting' if b.get('waiting') and not b['empty'] else ''}"{hint}>
   <header><h3><span class="num">{b['number']}</span> {inline(b['name'])}</h3><span class="badge">{html.escape(badge)}</span></header>
   {state}<div class="body">{body}</div>
   {'<footer>' + ' · '.join(meta) + '</footer>' if meta else ''}
@@ -271,7 +284,8 @@ def render(canvas, decisions, source, watch, lang):
             body = t["html"]
         tail.append(f'<section class="note"><h3>{inline(t["name"])}</h3>{body}</section>')
 
-    filled = sum(not b["empty"] for c in canvas["columns"] for b in c["blocks"])
+    waiting = sum(bool(b.get("waiting")) and not b["empty"] for c in canvas["columns"] for b in c["blocks"])
+    filled = sum(not b["empty"] for c in canvas["columns"] for b in c["blocks"]) - waiting
     total = sum(len(c["blocks"]) for c in canvas["columns"])
     fields = "".join(f"<div><dt>{inline(k)}</dt><dd>{inline(v) or '–'}</dd></div>" for k, v in canvas["fields"])
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -283,7 +297,7 @@ def render(canvas, decisions, source, watch, lang):
 <body>
 <header class="top">
   <div><h1>{inline(canvas['title'])}</h1>
-  <p class="sub">{L['filled'].format(n=filled, total=total)}{' · ' + L['version'] + ' ' + version if version else ''}{' · ' + L['changed'] + ' ' + commit if commit and commit > version else ''}</p></div>
+  <p class="sub">{L['filled'].format(n=filled, total=total)}{' · ' + L['waiting'].format(n=waiting) if waiting else ''}{' · ' + L['version'] + ' ' + version if version else ''}{' · ' + L['changed'] + ' ' + commit if commit and commit > version else ''}</p></div>
   <dl>{fields}</dl>
 </header>
 <main class="grid" style="grid-template-columns: repeat({len(columns)}, minmax(0, 1fr))">{''.join(columns)}</main>
@@ -320,6 +334,7 @@ dt { font-size: 11px; color: var(--muted); } dd { margin: 2px 0 0; border-top: 1
 .block.human { background: var(--h-bg); border-color: var(--h-line); color: var(--h-ink); }
 .block.agent { background: var(--a-bg); border-color: var(--a-line); color: var(--a-ink); }
 .block.empty { border-style: dashed; border-width: 2px; }
+.block.waiting { border-style: dashed; border-width: 2px; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(128,128,128,.08) 10px 12px); }
 .block header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 h3 { margin: 0; font-size: 16px; } .num { opacity: .7; margin-right: 4px; }
 .badge { font-size: 11px; border: 1px solid currentColor; border-radius: 10px; padding: 1px 8px; background: var(--bg); white-space: nowrap; }

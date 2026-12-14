@@ -10,7 +10,7 @@ Find out whether the skillset works for its users before a real user finds out. 
 
 ## 1. Fix the scope
 
-- **Skills**: the ones typed with the command, otherwise every skill in process order, starting with the setup skill.
+- **Skills**: the ones typed with the command, otherwise every skill in process order, starting with the setup skill. After a retro, replay only the changed steps, for every persona whose path they touch; the whole process again only when the canvas or the skill map changed.
 - **Persona**: the weakest user in `design/PERSONAS.md`, and any persona whose setting differs (alone vs. in a course). The persona answers stop-point questions from the example case and their knowledge state, and says "I don't know" where the persona would.
 - **Case**: the example case. Missing details are invented once, written to `examples/<case>/README.md`, and reused, so later runs are comparable.
 

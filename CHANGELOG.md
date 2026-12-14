@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Core 0.2.5: a canvas block whose body says *waiting on* (or *wartet auf*) is rendered as waiting and counted separately in the page's subtitle; `show-canvas` maps a language name in `- Language:` to its code.
+- Router skeleton: rows test what the user can fill; a gap owned by someone else is skipped as waiting; a role whose path leaves the process order gets its rows first. `to-skill-map` walks the router table once per persona.
+- `CHECKS.md` and the checks-reference skeleton: a catalogue row typed *automated* names the script check that implements it and has a `--selftest` fixture.
+- *Approval in small steps*: an answer that names every item explicitly counts as individual approval.
+- *Forward, don't ask*: forwarded items accumulate in one outbox file per owner; *forwarded* only when the message is stored; a reminder after a set time; the user's own team as an owner with a due date.
+- Folder rule and setup skeleton: a pointer section holding only a `- Project folder:` line is followed without asking.
+- *Output edited elsewhere* and `to-skill-map`: name the event that triggers capturing the outside version and the router row that fires on it.
+- `dry-run`: after a retro, replay only the changed steps for every persona whose path they touch.
+
 From the first dry run of Agentic Funding Proposals (2026-12-14), where the user who runs the skills is not the one who decides:
 
 - Role catalogue: two new common patterns, *Forward, don't ask* (decisions owned by someone else are drafted, logged as waiting and forwarded) and *Output edited elsewhere* (handover recorded, submitted version captured, changes imported back); every user-invoked skill starts by locating the project folder (current folder or a direct subfolder).

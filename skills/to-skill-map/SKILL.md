@@ -23,7 +23,8 @@ Before presenting, check and list as problems:
 
 - a 👤 block no skill settles, or a 🤖 block no skill drafts;
 - a 👤 block whose owner is not a persona that runs the skills, without a forwarding path (*Forward, don't ask* in the role catalogue);
-- an outcome whose evidence judges a version no skill sees (the artefact is finished or submitted elsewhere), without a skill that captures that version (*Output edited elsewhere*);
+- an outcome whose evidence judges a version no skill sees (the artefact is finished or submitted elsewhere), without a skill that captures that version, the event that triggers the capture (a deadline, a letter) and the router row that fires on it (*Output edited elsewhere*);
+- a persona that cannot reach a skill its *Decides* line gives it: walk the router table once per persona in `design/PERSONAS.md` and list every loop or dead end;
 - a file read but never written;
 - a person-owned decision in a step without a stop point;
 - a required role missing (setup, router, show-canvas, grill, plan, produce, check, retro, reference skills for checks and boundary);

@@ -24,4 +24,6 @@ A skillset fails quietly: a skill that points to a file no other skill writes, a
 | Every script a skill ships passes its `--selftest` against the shipped templates | The templates | automated (`selftest`) |
 | Links resolve | The web | automated (link checker, when available) |
 
+A catalogue row typed *automated* names the check in the script that implements it, and the script's `--selftest` has a fixture for it; a row the script cannot test is typed *at review* or *manual*, never *automated*.
+
 Every dry-run finding becomes a check, a skill change, or a recorded decision that it is not worth one. Add new checks to this file in the builder when they apply to all skillsets, otherwise to the skillset's own `CONTRIBUTING.md`.

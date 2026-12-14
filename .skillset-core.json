@@ -49,15 +49,15 @@
       "core": "files/show-canvas.SKILL.md",
       "path": "skills/show-canvas/SKILL.md",
       "mode": "adapted",
-      "core_sha": "180932d3445b",
-      "sha": "180932d3445b"
+      "core_sha": "297411c49f73",
+      "sha": "297411c49f73"
     },
     {
       "core": "files/render_canvas.py",
       "path": "skills/show-canvas/scripts/render_canvas.py",
       "mode": "verbatim",
-      "core_sha": "6c05196a65f6",
-      "sha": "6c05196a65f6"
+      "core_sha": "a525f0d9f361",
+      "sha": "a525f0d9f361"
     }
   ]
 }

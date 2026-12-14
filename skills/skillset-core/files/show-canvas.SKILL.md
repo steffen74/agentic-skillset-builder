@@ -12,7 +12,7 @@ Render the canvas as one HTML page with [`scripts/render_canvas.py`](scripts/ren
 
 On Windows, Python is usually called `python` (or `py`); `python3` there may open the Microsoft Store instead. Use whichever runs.
 
-Find the section this skillset added to `AGENTS.md` (the one with a `- Canvas:` line). Run the script on that canvas, with the language from its `- Language:` line (default `en`):
+Find the section this skillset added to `AGENTS.md` (the one with a `- Canvas:` line). Run the script on that canvas, with the language from its `- Language:` line (default `en`; a language name such as German, Deutsch or English is mapped to its code `de` or `en` first):
 
 ```
 python3 <skill dir>/scripts/render_canvas.py <canvas> --lang <language> --out build/canvas.html
