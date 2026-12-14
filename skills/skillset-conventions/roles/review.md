@@ -11,4 +11,4 @@
 
 Explain the severity words in one plain sentence ("blocking means: clear this up before you build on it"). Name the follow-up skill for each possible verdict.
 
-**Done when** the verdict is logged and the artefact's status is set. Offer a commit.
+**Done when** the verdict is logged and the artefact's status is set. Run the project's check script and report the result, then offer a commit.

@@ -2,6 +2,13 @@
 
 Everything that shows how the work is going: dry runs and checks before something counts, and what happened after. Newest first. The retro skill turns signals into fixes, checks and rules.
 
+## 2026-12-14 · role catalogue, forward pattern, core · dry run (Agentic Funding Proposals, targeted replay 2026-12-14c)
+
+- **What happened:** the replay after the second retro left four blockers, three of them traced to the builder: writing skills end with a commit offer but never run the project's checks, so a skill that replaces a claim ID left the project failing; the outbox pattern named the file but not its states, so a sent file kept growing with items nobody delivered and *sent* was ambiguous; the renderer (core 0.2.5) counted any block mentioning "waiting on" as waiting, so a partner's canvas showed 8 of 11 blocks waiting.
+- **Who:** maintainer's retro session, personas lead, partner, contributor
+- **Severity:** blocker
+- **Status:** fixed in this branch (`retro-funding-proposals-2026-12-14c`): check-script rule in the role catalogue and the produce, review and retro skeletons; outbox states and one status vocabulary in the forward pattern; core 0.2.6 counts waiting only for blocks that hold nothing else and marks partly waiting blocks.
+
 ## 2026-12-14 · router, patterns, checks reference, core · dry run (Agentic Funding Proposals, second run, three personas)
 
 - **What happened:** the second dry run of the funding-proposals skillset (135 findings, 8 blockers) traced seven causes to the builder: the folder rule's pointer section matched the rule itself; router rows tested file state, not who can fill the gap, so a contributor looped and a partner stalled on blocks waiting on the lead; the round-trip pattern named the artefact but not the event that triggers capturing it; the catalogue typed checks *automated* that the script did not implement; "one by one" approvals collided with an owner of many items; forwarded items had no file, so nothing accumulated or reminded; the canvas page counted waiting blocks as filled.

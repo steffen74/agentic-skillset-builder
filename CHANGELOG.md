@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Core 0.2.6: a block counts as waiting only when it holds nothing but waiting lines; a block with content plus a waiting line is filled and shows a *partly waiting* badge; the subtitle counts both.
+- Role catalogue: every skill that writes project files runs the project's check script and reports the result before the commit offer (also in the produce, review and retro skeletons).
+- Pattern *Forward, don't ask*: the outbox file has a status (open, sent); a skill appends only to an open file, offers it once with its growth since last seen, and the sent date closes it; one vocabulary for item statuses (drafted, forwarded, sent, answered).
 - Core 0.2.5: a canvas block whose body says *waiting on* (or *wartet auf*) is rendered as waiting and counted separately in the page's subtitle; `show-canvas` maps a language name in `- Language:` to its code.
 - Router skeleton: rows test what the user can fill; a gap owned by someone else is skipped as waiting; a role whose path leaves the process order gets its rows first. `to-skill-map` walks the router table once per persona.
 - `CHECKS.md` and the checks-reference skeleton: a catalogue row typed *automated* names the script check that implements it and has a `--selftest` fixture.

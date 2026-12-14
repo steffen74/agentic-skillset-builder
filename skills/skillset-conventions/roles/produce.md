@@ -8,4 +8,4 @@
 3. *Write the checks first* (from the checks reference), then the artefact; run the checks; computed values are computed, never estimated.
 4. *Record*: status in the plan or resource file, decisions in `DECISIONS.md`, surprises in the signal log.
 
-**Done when** the artefact exists, its checks pass or failures are reported, and the user has approved it or the open points are listed. Offer a commit; suggest the walk-through or review skill.
+**Done when** the artefact exists, its checks pass or failures are reported, and the user has approved it or the open points are listed. Run the project's check script and report the result, then offer a commit; suggest the walk-through or review skill.

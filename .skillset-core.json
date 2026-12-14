@@ -56,8 +56,8 @@
       "core": "files/render_canvas.py",
       "path": "skills/show-canvas/scripts/render_canvas.py",
       "mode": "verbatim",
-      "core_sha": "a525f0d9f361",
-      "sha": "a525f0d9f361"
+      "core_sha": "a238df107db7",
+      "sha": "a238df107db7"
     }
   ]
 }
